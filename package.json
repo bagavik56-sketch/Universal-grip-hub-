@@ -1,0 +1,59 @@
+{
+  "name": "universal-grip-hub",
+  "version": "1.0.0",
+  "description": "UGH · All Mouse Script Control — universal mouse script engine and UI",
+  "main": "main.js",
+  "private": true,
+  "author": "SMITH",
+  "scripts": {
+    "start": "electron .",
+    "prebuild": "node tools/compile-helper.js",
+    "build": "electron-builder --win --publish never",
+    "rebuild-helper": "node tools/compile-helper.js"
+  },
+  "dependencies": {
+    "fengari": "latest"
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest"
+  },
+  "build": {
+    "appId": "com.smith.universalgriphub",
+    "productName": "Universal Grip Hub",
+    "copyright": "Copyright © 2026",
+    "directories": { "output": "publish" },
+    "asar": true,
+    "files": [
+      "main.js",
+      "src/**/*",
+      "package.json",
+      "default-profiles.json",
+      "native/InputHelper.cs"
+    ],
+    "extraResources": [
+      { "from": "native/InputHelper.cs", "to": "native/InputHelper.cs" },
+      { "from": "native/bin/InputHelper.dll", "to": "native/InputHelper.dll" },
+      { "from": "default-profiles.json", "to": "default-profiles.json" },
+      { "from": "build/icon.png", "to": "icon.png" }
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        { "target": "portable", "arch": ["x64"] },
+        { "target": "nsis", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "artifactName": "Universal Grip Hub Setup.exe",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Universal Grip Hub",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": { "artifactName": "Universal Grip Hub.exe" }
+  }
+}

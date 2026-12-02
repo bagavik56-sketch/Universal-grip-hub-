@@ -1,0 +1,7 @@
+node_modules/
+publish/
+backup-*/
+ui-capture*.png
+lghub_installer.exe
+*.log
+.DS_Store

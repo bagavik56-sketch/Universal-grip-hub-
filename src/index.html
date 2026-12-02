@@ -1,0 +1,163 @@
+e html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Universal Grip Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="titlebar">
+    <div class="header-left">
+      <button id="back-btn" class="icon-btn hidden" title="Back to home" aria-label="Back to home">←</button>
+      <span class="brand"><img src="logo.png" alt="Universal Grip Hub"><span class="brand-copy"><strong>Universal Grip Hub</strong><small>UGH · All Mouse Script Control</small></span></span>
+      <nav id="top-tabs">
+        <button class="top-tab active" data-screen="devices">Devices</button>
+        <button class="top-tab" data-screen="profiles">Profiles</button>
+      </nav>
+      <div id="device-heading" class="hidden">
+        <div><strong id="device-title">KREO HARPY</strong><small id="device-sub">Connected · HID</small></div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="profile-chip"><span class="icon icon-window"></span><span class="muted">Profile:</span><select id="profile-select"></select></div>
+      <span id="press-indicator" class="press-indicator"></span>
+      <button id="settings-btn" class="icon-btn" title="Settings"><span class="icon icon-settings"></span></button>
+      <button id="refresh-btn" class="icon-btn" title="Rescan devices">↻</button>
+      <div class="wc"><button id="min-btn" title="Minimize">─</button><button id="max-btn" title="Full size / Maximize">□</button><button id="exit-btn" title="Close">✕</button></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- DEVICES: HOME -->
+    <section class="screen active" data-screen="devices">
+      <div id="devices-home" class="devices-home">
+        <div class="layout-toggle"><button id="layout-grid" class="active" title="Grid">▦</button><button id="layout-list" title="List">☰</button></div>
+        <div id="device-cards" class="device-cards"></div>
+      </div>
+
+      <!-- DEVICES: DETAIL -->
+      <div id="device-detail" class="hidden">
+        <div class="rail">
+          <button class="rail-item active" data-detail="buttons" title="Button assignments"><span class="icon icon-keyboard"></span></button>
+          <button class="rail-item" data-detail="scripting" title="Lua scripting"><span class="icon icon-code"></span></button>
+          <button class="rail-item" data-detail="settings" title="Device settings"><span class="icon icon-settings"></span></button>
+        </div>
+
+        <div class="detail-editor">
+          <!-- DPI -->
+          <div class="detail-view" data-detail="dpi">
+            <div class="panel-title"><h2>Sensitivity (DPI)</h2><span id="dpi-aside" class="muted"></span></div>
+            <div class="dpi-toolbar"><button id="dpi-add" class="text-btn">+ ADD LEVEL</button><button id="dpi-delete" class="text-btn danger">DELETE</button></div>
+            <div class="dpi-head"><span>DPI SLOT</span><span>DPI SLIDER</span><span>DPI VALUE</span></div>
+            <div id="dpi-rows" class="dpi-rows"></div>
+            <div class="panel-section">
+              <div class="section-label">REPORT RATE (PER SECOND)</div>
+              <div class="section-note">How often the mouse sends its position to the PC.</div>
+              <select id="report-rate"><option value="125">125 Hz</option><option value="250">250 Hz</option><option value="500">500 Hz</option><option value="1000">1000 Hz</option></select>
+            </div>
+          </div>
+
+          <!-- BUTTONS -->
+          <div class="detail-view active" data-detail="buttons">
+            <div class="panel-title"><h2>Button assignments</h2><span class="muted" id="assignment-subtitle"></span></div>
+            <div class="layer-switch"><button class="layer-btn active" data-layer="default">Default</button><button class="layer-btn" data-layer="gshift">G-Shift</button></div>
+            <div class="assign-grid">
+              <aside class="mini-panel">
+                <div class="palette-tabs"><button class="p-tab active" data-tab="commands">Commands</button><button class="p-tab" data-tab="keys">Keys</button><button class="p-tab" data-tab="actions">Actions</button><button class="p-tab" data-tab="macros">Macros</button><button class="p-tab" data-tab="system">System</button></div>
+                <input id="palette-search" placeholder="Search assignments…">
+                <div id="palette-items" class="palette-items"></div>
+                <div id="shortcut-builder" class="builder hidden"><div class="mods"><label><input type="checkbox" data-mod="lctrl"> Ctrl</label><label><input type="checkbox" data-mod="lshift"> Shift</label><label><input type="checkbox" data-mod="lalt"> Alt</label><label><input type="checkbox" data-mod="lwin"> Win</label></div><select id="shortcut-key"></select><button class="btn primary" id="apply-shortcut">Assign shortcut</button></div>
+              </aside>
+              <section class="mini-panel stage-panel">
+                <div class="mouse-stage">
+                  <svg viewBox="0 0 300 420" aria-hidden="true">
+                    <path d="M150 22 C78 22 36 68 36 154 L36 268 C36 350 88 398 150 398 C212 398 264 350 264 268 L264 154 C264 68 222 22 150 22 Z" fill="#151719" stroke="#34383d" stroke-width="3"/>
+                    <path d="M150 104 L150 180" stroke="#2b2f34" stroke-width="2"/>
+                    <path d="M56 292 C74 352 110 384 150 386 C190 384 226 352 244 292" fill="none" stroke="#22262a" stroke-width="2"/>
+                  </svg>
+                  <div class="nodes" id="mouse-nodes"></div>
+                </div>
+              </section>
+              <aside class="mini-panel">
+                <h3 id="detail-title">G4 / Back</h3><p class="muted small" id="detail-button"></p>
+                <div class="detail-box"><span class="tiny-label">ASSIGNMENT</span><strong id="detail-binding"></strong><p class="muted small" id="detail-data"></p></div>
+                <div class="tiny-label">G-SHIFT TRIGGER</div><select id="gshift-select"></select>
+                <div class="tiny-label" style="margin-top:10px">MAP AS G BUTTON</div><select id="gbutton-target"></select><button class="btn primary" id="map-gbutton">Map</button>
+                <div class="tiny-label" style="margin-top:10px">G-KEY CLICK BIND</div><select id="gbind-target"></select><button class="btn primary" id="gbind-start">Listen</button>
+                <div id="gbind-status" class="muted small"></div>
+                <button class="btn outline" id="clear-binding">Clear</button><button class="btn primary" id="calibrate-btn">Detect Buttons</button>
+                <div id="macro-builder" class="hidden"><input id="macro-name" placeholder="Macro name"><select id="macro-mode"><option value="once">No Repeat</option><option value="repeat">Repeat While Holding</option><option value="hold">Sequence</option><option value="toggle">Toggle</option></select><div class="macro-row"><select id="macro-key"></select><select id="macro-action"><option value="down">Press</option><option value="up">Release</option></select><input id="macro-delay" type="number" placeholder="Delay" value="0"></div><button class="btn" id="macro-add-step">Add step</button><ol id="macro-steps"></ol><button class="btn primary" id="macro-save">Save macro</button></div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- SCRIPTING -->
+          <div class="detail-view" data-detail="scripting">
+            <div class="panel-title"><h2>Lua Scripting</h2><div class="row"><select id="script-select"></select><button class="btn" id="script-new">+ New</button><button class="btn" id="script-import">Import</button><button class="btn" id="script-export">Export</button><button class="btn primary" id="script-save">Save and Run</button></div></div>
+            <div class="editor-shell"><div class="editor-toolbar"><span id="script-name"></span><span>G HUB Lua API · Lua 5.4 compatible</span></div><div class="code-area"><div id="line-numbers" class="line-numbers">1</div><div class="code-stack"><pre id="lua-highlight"></pre><textarea id="lua-editor" spellcheck="false"></textarea></div></div><div id="console-resizer"></div><div id="console" class="console"><div class="console-head">OUTPUT CONSOLE<button id="console-clear">Clear</button></div><pre id="console-output"></pre></div></div>
+          </div>
+
+          <!-- DEVICE SETTINGS -->
+          <div class="detail-view" data-detail="settings">
+            <div class="panel-title"><h2>Device settings</h2></div>
+            <label class="check-row"><input type="checkbox" id="device-filter"> Route only selected device (raw input)</label>
+            <p class="muted small">Raw-input route isolates this mouse from other mice. Original OS button actions are not suppressible in this mode.</p>
+            <label class="check-row"><input type="checkbox" id="g-emulation"> Lua G-button emulation</label>
+            <p class="muted small">When on, every physical button is delivered to Lua as G_PRESSED / G_RELEASED instead of MOUSE_BUTTON events. No duplicate events.</p>
+            <div class="tiny-label">DETECTED HARDWARE</div><div id="device-list" class="device-list"></div><div id="last-input" class="muted small"></div>
+            <div id="hardware-info" class="hardware-info"></div>
+            <div id="rgb-section" class="hidden"><div class="tiny-label">RGB LIGHTING</div><div class="row"><select id="rgb-mode"><option value="static">Static</option><option value="breathing">Breathing</option><option value="off">Off</option></select><input id="rgb-color" type="color" value="#00B8FC"></div><button class="btn" id="rgb-apply">Apply lighting</button></div>
+            <label class="field"><span>Active physical mouse</span><select id="device-select"></select></label>
+            <label class="field"><span>Physical buttons (detected / override)</span><input id="device-buttons" type="number" min="3" max="32" step="1"></label>
+            <button class="btn" id="refresh-devices">Refresh devices</button>
+          </div>
+        </div>
+
+        <div class="art-pane">
+          <div id="art-dpi" class="big-dpi">—<small>CURRENT DPI</small></div>
+          <div class="big-mouse"><svg viewBox="0 0 300 420"><path d="M150 22 C86 22 48 68 48 154 L48 268 C48 350 92 398 150 398 C208 398 252 350 252 268 L252 154 C252 68 214 22 150 22 Z" fill="#14171a" stroke="#33383d" stroke-width="3"/><path d="M150 24 L150 168" stroke="#33383d" stroke-width="2"/></svg></div>
+          <div id="dpi-strip" class="dpi-strip"></div><div class="muted small">DPI LEVELS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILES -->
+    <section class="screen" data-screen="profiles">
+      <div class="profiles-page">
+        <div class="profile-head">
+          <div><h1>Profiles</h1><p>Each profile stores DPI levels and a report rate. With auto-switch on, the profile for the app in the foreground is applied to every connected mouse.</p></div>
+          <label class="auto-switch">Auto-switch <span class="switch"><input type="checkbox" id="profile-switching"><i></i></span></label>
+          <button class="btn secondary" id="import-ghub">Import from G HUB</button>
+          <button class="btn primary" id="add-game-btn">+ New profile</button>
+        </div>
+        <div id="game-grid" class="profile-grid"></div>
+        <div id="game-count" class="muted small"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="profile-editor" class="modal hidden">
+    <div class="modal-card"><button id="editor-close" class="modal-x">✕</button><h2>Edit profile</h2>
+      <label class="field"><span>Name</span><input id="editor-name"></label>
+      <label class="field"><span>Application path</span><input id="editor-exe"></label>
+      <label class="field"><span>Lua script</span><textarea id="editor-script" rows="12"></textarea></label>
+      <div class="modal-actions"><button id="editor-delete" class="btn danger">Delete</button><button id="editor-save" class="btn primary">Save</button></div>
+    </div>
+  </div>
+
+  <aside id="settings-drawer" class="settings-drawer hidden"><button id="settings-close" class="modal-x">✕</button><h2>Settings</h2>
+    <label class="check-row"><input type="checkbox" id="set-login"> Start on Windows login</label>
+    <label class="check-row"><input type="checkbox" id="set-tray"> Minimize to system tray</label>
+    <label class="check-row"><input type="checkbox" id="set-persistent"> Persistent profile</label>
+    <label class="field"><span>Persistent profile</span><select id="set-persistent-profile"></select></label>
+    <div id="settings-helper" class="status-line"></div>
+  </aside>
+  <div id="toast" class="toast"></div>
+  <input type="file" id="lua-file" accept=".lua,text/plain" hidden>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
+// Key n

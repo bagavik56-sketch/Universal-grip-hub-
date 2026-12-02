@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "settings": {
+    "startOnLogin": false,
+    "minimizeToTray": true,
+    "persistentProfile": false,
+    "persistentProfileId": "desktop",
+    "activeDeviceId": null,
+    "deviceLabel": null,
+    "deviceFilter": false,
+    "gEmulation": false,
+    "reportRateHz": 1000,
+    "calibration": false
+  },
+  "activeProfileId": "desktop",
+  "profiles": [
+    {
+      "id": "desktop",
+      "name": "Desktop",
+      "icon": null,
+      "apps": [],
+      "locked": false,
+      "subProfiles": [],
+      "layers": {
+        "default": {
+          "mouse4": { "type": "none", "data": "" },
+          "mouse5": { "type": "none", "data": "" },
+          "mouse3": { "type": "none", "data": "" },
+          "wheelup": { "type": "none", "data": "" },
+          "wheeldown": { "type": "none", "data": "" },
+          "tiltleft": { "type": "none", "data": "" },
+          "tiltright": { "type": "none", "data": "" }
+        },
+        "gshift": {
+          "mouse4": { "type": "none", "data": "" },
+          "mouse5": { "type": "none", "data": "" },
+          "mouse3": { "type": "none", "data": "" },
+          "wheelup": { "type": "none", "data": "" },
+          "wheeldown": { "type": "none", "data": "" },
+          "tiltleft": { "type": "none", "data": "" },
+          "tiltright": { "type": "none", "data": "" }
+        }
+      },
+      "gshiftButton": "mouse4",
+      "dpi": { "levels": [400, 800, 1600, 3200, 6400, 12800], "index": 1 },
+      "rgb": { "enabled": false, "color": "#00B8FC", "mode": "static" },
+      "macros": [],
+      "scripts": [
+        {
+          "id": "sample",
+          "name": "sample.lua",
+          "content": "-- G HUB compatible script\nEnablePrimaryMouseButtonEvents(false)\n\nfunction OnEvent(event, arg, family)\n  if event == \"PROFILE_ACTIVATED\" then\n    OutputLogMessage(\"profile active: %s\\n\", arg or \"desktop\")\n  elseif event == \"MOUSE_BUTTON_PRESSED\" and arg == 5 then\n    OutputLogMessage(\"forward pressed\\n\")\n    PressAndReleaseKey(\"f\")\n  elseif event == \"PROFILE_DEACTIVATED\" then\n    OutputLogMessage(\"profile deactivated\\n\")\n  end\nend\n"
+        }
+      ],
+      "activeScriptId": "sample"
+    }
+  ]
+}
