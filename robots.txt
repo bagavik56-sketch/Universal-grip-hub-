@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bagavik56-sketch.github.io/Universal-grip-hub-/sitemap.xml

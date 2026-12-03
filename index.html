@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Universal Grip Hub — Mouse control, without the leash</title>
+  <meta name="description" content="Universal Grip Hub is a free Windows app that turns any mouse into a programmable control surface: Lua scripts, per-button assignments, G-Shift layers, DPI control and profile auto-switching.">
+  <meta name="keywords" content="Universal Grip Hub, mouse macro software, Lua mouse scripting, G HUB alternative, button mapper, DPI control, gaming mouse utility">
+  <meta name="author" content="SMITH">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://bagavik56-sketch.github.io/Universal-grip-hub-/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Universal Grip Hub">
+  <meta property="og:title" content="Universal Grip Hub — Mouse control, without the leash">
+  <meta property="og:description" content="Lua scripting and hardware-aware button mapping for any wired or wireless mouse on Windows.">
+  <meta property="og:url" content="https://bagavik56-sketch.github.io/Universal-grip-hub-/">
+  <meta property="og:image" content="https://bagavik56-sketch.github.io/Universal-grip-hub-/assets/logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Universal Grip Hub — Mouse control, without the leash">
+  <meta name="twitter:description" content="Lua scripting and hardware-aware button mapping for any mouse. Free on Windows.">
+  <meta name="twitter:image" content="https://bagavik56-sketch.github.io/Universal-grip-hub-/assets/logo.png">
+  <link rel="icon" href="./assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=3">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Universal Grip Hub","alternateName":"UGH","description":"Hardware-agnostic Windows mouse scripting and button mapping app with a Lua engine and HID bridge.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.0.0","author":{"@type":"Person","name":"SMITH"},"url":"https://bagavik56-sketch.github.io/Universal-grip-hub-/","downloadUrl":"https://github.com/bagavik56-sketch/Universal-grip-hub-/releases/download/v1.0.0/Universal.Grip.Hub.Setup.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark"><img src="./assets/logo-mark.png" alt=""></span>
+        <span class="brand-name">Universal Grip Hub<small>UGH · ALL MOUSE SCRIPT CONTROL</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="#product">Product</a>
+        <a href="#sequence">Anatomy</a>
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-cta">
+        <a class="text-link" href="https://github.com/bagavik56-sketch/Universal-grip-hub-" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="button button-primary button-small" href="#download">Download free</a>
+      </div>
+      <button class="menu-button" id="menu-button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" id="product">
+      <div class="hero-copy">
+        <div class="kicker"><span class="live-dot"></span> VERSION 1.0 · WINDOWS x64 · OPEN SOURCE</div>
+        <h1>Control every mouse.<br><em>On your terms.</em></h1>
+        <p class="hero-lead">Universal Grip Hub reads the mouse you actually own — its name, its connection and its real button count — then hands every button to a Lua script, a shortcut or a profile. No vendor account. No locked SDK.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#download">Download for Windows <span>↓</span></a>
+          <a class="button button-secondary" href="#workflow">See how it works</a>
+        </div>
+        <dl class="facts">
+          <div><dt>18</dt><dd>G-button aliases</dd></div>
+          <div><dt>Lua 5.1</dt><dd>Script runtime</dd></div>
+          <div><dt>4s</dt><dd>Hardware rescan</dd></div>
+          <div><dt>0</dt><dd>Vendor checks</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-product">
+        <div class="mock-window">
+          <div class="mock-titlebar">
+            <span class="mock-brand"><img src="./assets/logo-mark.png" alt=""> Universal Grip Hub</span>
+            <span class="mock-tabs">Devices <b>Profiles</b></span>
+            <span class="mock-controls"><i></i><i></i><i></i></span>
+          </div>
+          <div class="mock-shell">
+            <div class="mock-rail"><span class="active">⌘</span><span>{ }</span><span>⚙</span></div>
+            <div class="mock-content">
+              <div class="mock-heading"><strong id="mock-title">Button assignments</strong><small id="mock-subtitle">Counter-Strike 2 · Default layer</small></div>
+              <div class="mock-panel active" data-panel="assign">
+                <div class="mock-palette">
+                  <small>COMMANDS</small>
+                  <span class="palette-item active" data-assign="Map as G button">⌁ Map as G button</span>
+                  <span class="palette-item" data-assign="G-Shift hold">⇧ G-Shift</span>
+                  <span class="palette-item" data-assign="Profile cycle">◉ Profile cycle</span>
+                  <span class="palette-item" data-assign="DPI cycle">◎ DPI cycle</span>
+                  <span class="palette-item" data-assign="Unassigned">✕ Clear</span>
+                </div>
+                <div class="mock-stage">
+                  <svg viewBox="0 0 180 260" aria-hidden="true"><path d="M90 12 C50 12 26 42 26 94 L26 164 C26 214 54 246 90 246 C126 246 154 214 154 164 L154 94 C154 42 130 12 90 12Z" fill="#10161d" stroke="#2a3540" stroke-width="2"/></svg>
+                  <span class="mock-node" data-node="G1" data-name="Left click" style="left:38%;top:17%">G1</span>
+                  <span class="mock-node" data-node="G2" data-name="Right click" style="left:62%;top:17%">G2</span>
+                  <span class="mock-node" data-node="G3" data-name="Middle click" style="left:50%;top:25%">G3</span>
+                  <span class="mock-node" data-node="G4" data-name="Side back" style="left:27%;top:42%">G4</span>
+                  <span class="mock-node" data-node="G5" data-name="Side forward" style="left:27%;top:56%">G5</span>
+                  <span class="mock-node selected" data-node="G6" data-name="DPI button" style="left:50%;top:37%">G6</span>
+                </div>
+                <div class="mock-detail">
+                  <small>SELECTED</small>
+                  <strong id="mock-selected">G6 / DPI button</strong>
+                  <div class="mock-field"><span>Assignment</span><b id="mock-assignment">Map as G button</b></div>
+                  <div class="mock-field"><span>Device</span><b id="mock-device">Kreo Harpy</b></div>
+                  <div class="mock-field"><span>Buttons found</span><b id="mock-buttons">6 of 6</b></div>
+                  <div class="mock-event" id="mock-event">› waiting for input</div>
+                </div>
+              </div>
+              <div class="mock-panel" data-panel="script">
+                <div class="mock-editor">
+                  <div class="mock-editor-bar"><span>script.lua</span><button class="mock-run" id="mock-run">▶ Run</button><small>Lua 5.1</small></div>
+                  <pre><span class="t-key">function</span> <span class="t-fn">OnEvent</span>(event, arg)
+  <span class="t-key">if</span> arg == <span class="t-num">4</span> <span class="t-key">then</span> toggle(<span class="t-str">"AK47"</span>)
+  <span class="t-key">if</span> arg == <span class="t-num">5</span> <span class="t-key">then</span> toggle(<span class="t-str">"M4A1-S"</span>)
+<span class="t-key">end</span></pre>
+                  <div class="mock-output" id="mock-output">› loaded script.lua · 6 buttons detected<br>› G6 pressed → DPI 3200</div>
+                </div>
+              </div>
+              <div class="mock-panel" data-panel="hardware">
+                <div class="mock-hardware">
+                  <div class="hw-card active" data-hw="harpy"><img src="./assets/logo-mark.png" alt=""><div><strong>Kreo Harpy</strong><small>30FA:1440 · Wired · 6 buttons</small></div><span class="hw-led"></span></div>
+                  <div class="hw-card" data-hw="universal"><span class="hw-generic">⌖</span><div><strong>Universal HID</strong><small>Any standard mouse · detected count</small></div></div>
+                  <div class="hw-map" id="hw-map"><span>G1 Left</span><span>G2 Right</span><span>G3 Middle</span><span>G4 Back</span><span>G5 Forward</span><span>G6 DPI</span></div>
+                </div>
+              </div>
+              <div class="mock-switch">
+                <button class="active" data-mock="assign">Assignments</button>
+                <button data-mock="script">Scripting</button>
+                <button data-mock="hardware">Hardware</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="product-caption"><span class="live-dot"></span> Live hardware-aware interface · rendered from the detected device</div>
+      </div>
+    </section>
+
+    <section class="sequence" id="sequence" aria-label="Anatomy of a mouse">
+      <div class="sequence-sticky">
+        <canvas class="sequence-frame" id="sequence-canvas" role="img" aria-label="Gaming mouse shown layer by layer as the page scrolls"></canvas>
+        <noscript><img class="sequence-frame" src="./frames/001.jpg" alt="Gaming mouse shown layer by layer as the page scrolls"></noscript>
+        <div class="sequence-shade"></div>
+        <div class="sequence-copy">
+          <span class="section-index">ANATOMY / SCROLL TO EXPLORE</span>
+          <h2 id="sequence-title">Every layer,<br>under your control.</h2>
+          <p id="sequence-caption">From shell to sensor to signal — UGH gives every part of your mouse a job.</p>
+          <div class="sequence-progress"><span id="sequence-bar"></span></div>
+          <small id="sequence-count">01 / 94</small>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>HARDWARE DETECTION</span><i>·</i><span>LUA 5.1 ENGINE</span><i>·</i><span>G-SHIFT LAYERS</span><i>·</i><span>PROFILE AUTO-SWITCH</span><i>·</i><span>DPI CONTROL</span><i>·</i><span>HARDWARE DETECTION</span><i>·</i><span>LUA 5.1 ENGINE</span><i>·</i><span>G-SHIFT LAYERS</span><i>·</i><span>PROFILE AUTO-SWITCH</span><i>·</i><span>DPI CONTROL</span><i>·</i></div></div>
+
+    <section class="section container" id="features">
+      <div class="section-heading">
+        <span class="section-index">01 / CAPABILITIES</span>
+        <h2>A control layer,<br>not another driver.</h2>
+        <p>UGH sits between your mouse and the game. It reads the hardware, keeps your scripts in order and gets out of the way.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature feature-large"><span class="feature-icon">⌖</span><h3>It knows the mouse in your hand</h3><p>PnP and Raw Input report the real device name, connection and physical button count. Three buttons render three nodes. Six render six. Swap hardware and the board rebuilds itself within four seconds.</p><div class="button-row"><i></i><i></i><i></i><i></i><i></i><i class="accent"></i></div></article>
+        <article class="feature"><span class="feature-icon">{ }</span><h3>G HUB-style Lua</h3><p>Drop in scripts using <code>OnEvent</code>, <code>EnablePrimaryMouseButtonEvents</code>, macros, MKey and the familiar mouse-button numbering.</p></article>
+        <article class="feature"><span class="feature-icon">⇧</span><h3>G-Shift layers</h3><p>Hold one button and the whole assignment board changes. Two independent layers per profile, with original actions suppressed when remapped.</p></article>
+        <article class="feature feature-large"><span class="feature-icon">▤</span><h3>Profiles that follow the window</h3><p>Bind a profile to an executable. UGH switches Lua, bindings, DPI steps and lighting when that app takes focus — then switches back when it doesn't.</p><div class="flow"><span>cs2.exe</span><b>→</b><span>Counter-Strike 2</span><b>→</b><span>Profile applied</span></div></article>
+      </div>
+    </section>
+
+    <section class="section container" id="workflow">
+      <div class="section-heading"><span class="section-index">02 / WORKFLOW</span><h2>From plug-in to script<br>in three moves.</h2></div>
+      <div class="steps">
+        <article><span>01</span><h3>Connect any mouse</h3><p>Wired, wireless or Bluetooth. UGH scans on launch, every four seconds and on each new input device.</p></article>
+        <article><span>02</span><h3>Assign a real button</h3><p>Pick a button from the detected diagram. Add a key, macro, G-button alias, DPI step or Lua trigger.</p></article>
+        <article><span>03</span><h3>Run and watch</h3><p>Save, run, and read live output in the console. Events stay serialized in the order your hand fired them.</p></article>
+      </div>
+    </section>
+
+    <section class="section container" id="usecases">
+      <div class="section-heading"><span class="section-index">03 / USE CASES</span><h2>Built for the way<br>you actually play.</h2><p>One app, three very different kinds of control — mapped from the buttons your mouse really has.</p></div>
+      <div class="use-grid">
+        <article class="use-card"><span class="use-icon">◎</span><h3>Competitive FPS</h3><p>Put recoil scripts on a side button, DPI steps on the wheel, and keep the trigger hand free. G HUB-style scripts load without a rewrite.</p><div class="use-tags"><span>OnEvent</span><span>DPI cycle</span><span>Suppression</span></div></article>
+        <article class="use-card"><span class="use-icon">⇧</span><h3>MMO &amp; MOBA</h3><p>Hold G-Shift and the whole board changes. Sequence macros, modifier shortcuts and profile swaps live on the same physical buttons.</p><div class="use-tags"><span>G-Shift</span><span>Macros</span><span>2 layers</span></div></article>
+        <article class="use-card"><span class="use-icon">{ }</span><h3>Tinkerers</h3><p>Write Lua 5.1, watch live output and remap G1–G18 aliases. Every event runs on one serialized thread in physical order.</p><div class="use-tags"><span>Lua 5.1</span><span>G-aliases</span><span>Live console</span></div></article>
+      </div>
+      <div class="use-specs"><span>Per-profile scripts</span><span>Foreground auto-switch</span><span>Raw Input + WH_MOUSE_LL</span><span>Portable or installer</span></div>
+    </section>
+
+    <section class="section container" id="download">
+      <div class="download-card">
+        <div><span class="section-index">04 / GET STARTED</span><h2>Your next mouse<br>is already supported.</h2><p>One installer. No account, no extra downloads. Desktop and Start menu shortcuts included; profiles survive a reinstall.</p><div class="hero-actions"><a class="button button-primary" href="https://github.com/bagavik56-sketch/Universal-grip-hub-/releases/download/v1.0.0/Universal.Grip.Hub.Setup.exe">Download setup exe ↓</a><a class="button button-secondary" href="https://github.com/bagavik56-sketch/Universal-grip-hub-/releases/tag/v1.0.0">Release notes ↗</a></div><small class="fine">Windows x64 · NSIS · v1.0.0 · 122 MB</small></div>
+      </div>
+    </section>
+
+    <section class="section container" id="faq">
+      <div class="section-heading"><span class="section-index">05 / FAQ</span><h2>Straight answers.</h2></div>
+      <div class="faq">
+        <details><summary>Does it need a Logitech mouse?</summary><p>No. Any standard HID pointing device works, wired or wireless. Vendor extras are optional; the universal profile covers the rest.</p></details>
+        <details><summary>Will G HUB scripts load?</summary><p>Yes for the documented event and API surface: <code>OnEvent</code>, mouse-button numbering, macros, MKey and <code>OutputLogMessage</code>.</p></details>
+        <details><summary>Can I change DPI from a button?</summary><p>Yes. A detected DPI button is auto-bound to cycle the device's real DPI range, and every press reports the new step in the app.</p></details>
+        <details><summary>Where are profiles stored?</summary><p>In <code>%APPDATA%\universal-grip-hub\profiles.json</code>. Older <code>universal-g-hub</code> configs migrate on first launch.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top"><span class="brand-name">Universal Grip Hub<small>UGH · ALL MOUSE SCRIPT CONTROL</small></span></a>
+      <p>Mouse control without the leash.</p>
+      <nav aria-label="Footer"><a href="#product">Product</a><a href="#features">Features</a><a href="#download">Download</a><a href="https://github.com/bagavik56-sketch/Universal-grip-hub-" target="_blank" rel="noopener">Source ↗</a></nav>
+    </div>
+  </footer>
+
+  <script src="./script.js?v=3"></script>
+</body>
+</html>
